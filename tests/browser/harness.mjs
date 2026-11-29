@@ -114,6 +114,8 @@ export async function installMock(context, db, userId) {
     if (db.delays[table] && method !== 'GET') await sleep(db.delays[table]);
     if (method === 'GET' || method === 'HEAD') return reply(applyFilters(rows, url.searchParams));
     const body = JSON.parse(req.postData() || 'null');
+    // like planly_budget_entries_allocation_status_check (migrations 033, 069)
+    if (table === 'planly_budget_entries' && body) for (const it of Array.isArray(body) ? body : [body]) if ('allocation_status' in it && !['planned', 'paid', 'skipped'].includes(it.allocation_status)) return json(400, { code: '23514', message: 'new row for relation "planly_budget_entries" violates check constraint "planly_budget_entries_allocation_status_check"' });
     if (method === 'POST') {
       const items = (Array.isArray(body) ? body : [body]).map(x => ({ cloud_version: 1, deleted_at: null, ...x }));
       for (const it of items) {
