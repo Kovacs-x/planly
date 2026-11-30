@@ -48,6 +48,8 @@ check('the Inbox lists that to-do and a task done 2 days ago, not one done 8 day
 await nav('plan');await W(800);await page.evaluate(()=>document.querySelector('[data-plan-segment="upcoming"]').click());await W(900);ids=await shown();
 check('Upcoming leaves out a project task unless it is switched on for Today',ids.includes('nextLoose')&&ids.includes('projNextOn')&&!ids.includes('projNext'),JSON.stringify(ids));
 await page.evaluate(()=>document.querySelector('[data-plan-segment="month"]').click());await W(900);
+// On a month's last day tomorrow is on next month's grid: go there first.
+await page.evaluate(d=>{if(!document.querySelector(`[data-date="${d}"]`))document.getElementById('nextMonth')?.click()},tomorrow);await W(900);
 await page.evaluate(d=>document.querySelector(`[data-date="${d}"]`)?.click(),tomorrow);await W(900);ids=await shown();
 check('Month leaves it out too',ids.includes('nextLoose')&&ids.includes('projNextOn')&&!ids.includes('projNext'),JSON.stringify(ids));
 await nav('today');await W(1000);await page.evaluate(()=>document.querySelector('[data-suggest-open]')?.click());await W(1200);
