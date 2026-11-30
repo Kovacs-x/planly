@@ -15,7 +15,8 @@ const db=makeDb();
 db.tables.planly_budget_scopes=[{id:P,owner_id:OWNER,scope_type:'personal',household_id:null,name:'Me',currency:'GBP',created_at:now,updated_at:now,deleted_at:null,cloud_version:1}];
 db.tables.planly_budget_categories=[{id:B,scope_id:P,owner_id:OWNER,client_id:'c1',kind:'expense',name:'Bills',icon_key:'🧾',color:null,archived:false,sort_order:1,created_at:now,updated_at:now,deleted_at:null,cloud_version:1},{id:I,scope_id:P,owner_id:OWNER,client_id:'c2',kind:'income',name:'Income',icon_key:'💷',color:null,archived:false,sort_order:2,created_at:now,updated_at:now,deleted_at:null,cloud_version:1}];
 db.tables.planly_budget_targets=[];
-const rows=[E(I,'income','Salary',200000,ym+'-01','paid'),E(B,'expense','Phone',2500,dd(1)),E(B,'expense','Gym',3500,dd(5)),E(B,'expense','Paid already',1000,ym+'-01','paid')];
+const rows=[E(I,'income','Salary',200000,ym+'-01','paid'),E(B,'expense','Water',1500,dd(0)),E(B,'expense','Phone',2500,dd(1)),E(B,'expense','Gym',3500,dd(5)),E(B,'expense','Paid already',1000,ym+'-01','paid')];
+// Water is due today, so Coming up always has a bill this month, even on its last day (Phone and Gym are then next month's).
 const late=dd(-2);if(inMonth(late))rows.push(E(B,'expense','Internet',3200,late));
 db.tables.planly_budget_entries=rows.filter(r=>r.kind==='income'||inMonth(r.entry_date)||r.allocation_status==='paid');
 const {context,errors}=await newPhone(browser,db,OWNER);const page=await openApp(context,errors);
