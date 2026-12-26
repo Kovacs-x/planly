@@ -130,6 +130,8 @@ jobs:
         run: node tests/browser/csp.test.mjs
       - name: Budget - skip a bill or a whole category for one month (candidate)
         run: node tests/browser/budget-skip.test.mjs
+      - name: Budget - start a pay month on the day the pay arrived (candidate)
+        run: node tests/browser/budget-paid-early.test.mjs
       - name: Same test against the base branch (for comparison only; not a gate)
         if: github.event_name == 'pull_request'
         run: |

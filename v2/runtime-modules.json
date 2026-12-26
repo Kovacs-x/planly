@@ -1,17 +1,17 @@
 {
-  "version": 70,
+  "version": 71,
   "modules": [
-    "./core-budget-v4.0b.js?v=730k06",
+    "./core-budget-v4.0b.js?v=730k07",
     "./core-budget-ui-v4.0b.js?v=730b14",
     "./core-budget-scope-v4.0c.js?v=721c01",
     "./core-budget-lifecycle-v4.0d.js?v=722d03",
-    "./core-budget-monthly-v4.0e.js?v=730e05",
+    "./core-budget-monthly-v4.0e.js?v=730e06",
     "./core-budget-month-state-v4.0f.js?v=721f02",
-    "./core-budget-actions-v4.0l.js?v=730l03",
+    "./core-budget-actions-v4.0l.js?v=730l04",
     "./core-budget-scroll-v4.0m.js?v=721m01",
     "./core-budget-money-v1.js?v=730y08",
     "./core-lists-v4.1.js?v=610l02",
-    "./core-household-dashboard-v4.2.js?v=420a05",
+    "./core-household-dashboard-v4.2.js?v=420a06",
     "./core-update-v4.3.js?v=702u01",
     "./core-safari-diagnostics-v4.3b.js?v=430b01",
     "./core-intelligence-v5.js?v=704i04"
